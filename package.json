@@ -1,0 +1,23 @@
+{
+  "name": "filtered-file-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Export files selected by a config XML into an output directory.",
+  "type": "module",
+  "bin": {
+    "filterexport": "./index.js"
+  },
+  "scripts": {
+    "start": "node ./index.js",
+    "build:cjs": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').mkdirSync('dist',{recursive:true});\" && npx esbuild index.js --bundle --platform=node --format=cjs --outfile=dist/index.cjs",
+    "build:win": "npm run build:cjs && npx pkg -t node18-win-x64 dist/index.cjs -o dist/filterexport"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.5.7",
+    "globby": "^16.1.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.4",
+    "pkg": "^5.8.1"
+  }
+}

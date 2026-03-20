@@ -1,0 +1,8 @@
+<FileFilter>
+    <Includes>
+        <Pattern>dist/**/*</Pattern>
+    </Includes>
+    <Excludes>
+        <Pattern>**/*.exe</Pattern>
+    </Excludes>
+</FileFilter>
